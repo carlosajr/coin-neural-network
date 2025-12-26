@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trader-es"
+version = "0.1.0"
+description = "Evolution Strategies for BTCUSDT long/short policy on 15m data"
+authors = [{name = "AutoGen"}]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pydantic>=2",
+  "tqdm",
+  "matplotlib",
+]
+
+[project.scripts]
+trader-es = "trader_es.run:main"
+trader-es-infer = "trader_es.infer:main"
+
+[tool.setuptools.packages.find]
+include = ["trader_es"]
